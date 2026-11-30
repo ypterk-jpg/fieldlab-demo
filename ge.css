@@ -68,3 +68,11 @@ body.earth.ge #geoLegend{top:64px!important;right:66px!important}
 body.earth.ge:has(#geLayers:not([hidden])) #geoLegend{right:316px!important}
 body.earth.ge:has(#geLayers:not([hidden])) #geNav{right:316px}
 body.display #geoLegend{top:10px!important;right:12px!important}
+
+/* ---------- โหมดดูแผนที่เต็ม: ซ่อนแผงและปุ่มทั้งหมด (กด H หรือปุ่ม ⛶ เพื่อสลับ) ---------- */
+body.clean header,body.clean .product-nav,body.clean .sidebar,body.clean .map-top,body.clean .tools,body.clean .sidebar-toggle,body.clean .rightbar,body.clean .map-instrument,body.clean .fold-btn,body.clean .map-popup,body.clean #toast,body.clean .maplibregl-ctrl-bottom-right,body.clean #coords,body.clean .earth-info,body.clean .map-context,body.clean #geStatus,body.clean #geNav,body.clean #geLayers,body.clean #geProfile,body.clean #geoLegend,body.clean #geoCredit,body.clean #demoNote,body.clean #mapStatus,body.clean .intel-card,body.clean .xinf-card,body.clean .card-stack,body.clean #cards{display:none!important}
+body.clean .workspace,body.clean #mapWorkspace{position:fixed!important;inset:0!important;height:100vh!important;width:100vw!important;padding:0!important;margin:0!important}
+body.clean .map-stage{position:absolute!important;inset:0!important}
+#geCleanExit{display:none}
+body.clean #geCleanExit{display:block;position:fixed;z-index:3000;right:12px;bottom:12px;padding:6px 12px;border-radius:16px;background:#0b141bcc;border:1px solid #3d5561;color:#e6f1f6;font:12px/1.2 system-ui,"Noto Sans Thai",sans-serif;cursor:pointer;opacity:.55;min-height:0}
+body.clean #geCleanExit:hover{opacity:1}

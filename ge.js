@@ -47,7 +47,7 @@ function arrange(){const on=document.body.classList.contains('ge');
 let cursor=null,elevSeq=0;
 function fmtDeg(v,pos,neg){return Math.abs(v).toFixed(5)+'° '+(v>=0?pos:neg);}
 function buildStatus(){const st=stage();if(!st||$('#geStatus'))return;
- const bar=el('div',{id:'geStatus'},'<span>พิกัด <b id="gePos">—</b></span><span>ความสูง <b id="geElev">—</b></span><span>ซูม <b id="geZoom">—</b></span><span>เอียง <b id="gePitch">0°</b></span><span>ทิศ <b id="geBear">000°</b></span><span class="sp"></span><button type="button" id="geProfBtn" title="ลากเส้นบนแผนที่แล้วดูกราฟความสูงตามแนวเส้น">📈 ภาพตัดขวางความสูง</button><span id="geScale"><i></i><span></span></span>');
+ const bar=el('div',{id:'geStatus'},'<span>พิกัด <b id="gePos">—</b></span><span>ความสูง <b id="geElev">—</b></span><span>ซูม <b id="geZoom">—</b></span><span>เอียง <b id="gePitch">0°</b></span><span>ทิศ <b id="geBear">000°</b></span><span class="sp"></span><button type="button" id="geCleanBtn" title="ซ่อนแผงและปุ่มทั้งหมดเพื่อดูแผนที่เต็มจอ (กด H เพื่อสลับ)">⛶ ดูแผนที่เต็ม</button><button type="button" id="geProfBtn" title="ลากเส้นบนแผนที่แล้วดูกราฟความสูงตามแนวเส้น">📈 ภาพตัดขวางความสูง</button><span id="geScale"><i></i><span></span></span>');
  st.append(bar);
  const nav=el('div',{id:'geNav'},'<button type="button" id="geCompass" title="เข็มทิศ • กดเพื่อหันกลับทิศเหนือและมองตรงลง"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#0b141b" stroke="#4a6472"/><polygon points="24,5 30,24 18,24" fill="#e5484d"/><polygon points="24,43 30,24 18,24" fill="#dfe8ee"/><text x="24" y="15.5" font-size="7.5" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="700">N</text></svg></button><div class="pair"><button type="button" id="geRotL" title="หมุนซ้าย">⟲</button><button type="button" id="geRotR" title="หมุนขวา">⟳</button></div><div class="pair"><button type="button" id="geTiltUp" title="เอียงมองเฉียงมากขึ้น">◭</button><button type="button" id="geTiltDn" title="เอียงกลับมองตรงลง">◮</button></div><small>เอียง</small><div class="pair"><button type="button" id="geZin" title="ซูมเข้า">＋</button><button type="button" id="geZout" title="ซูมออก">－</button></div>');
  st.append(nav);
@@ -99,6 +99,12 @@ function setupDisplay(){document.body.classList.add('display');const st=stage();
   let t;m.on('moveend',()=>{clearTimeout(t);t=setTimeout(()=>{const c=m.getCenter();store.set(key,JSON.stringify({center:[c.lng,c.lat],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()}));},600);});setTimeout(()=>m.resize(),300);});
  addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{});}});}
 
-function start(){if(!earth)return;addToggle();buildStatus();profile.build();if(displayId)setupDisplay();applyGe();gotMap();
+
+/* ---------- โหมดดูแผนที่เต็ม ---------- */
+function setClean(v){document.body.classList.toggle('clean',v);withMap(m=>setTimeout(()=>m.resize(),60));}
+function setupClean(){if(document.querySelector('#geCleanExit'))return;const x=el('button',{id:'geCleanExit',type:'button',textContent:'แสดงเมนู (H)',title:'กลับมาแสดงแผงและปุ่ม'});x.onclick=()=>setClean(false);document.body.append(x);
+ document.querySelector('#geCleanBtn')?.addEventListener('click',()=>setClean(true));
+ addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;if(e.key==='h'||e.key==='H'||e.key==='้')setClean(!document.body.classList.contains('clean'));else if(e.key==='Escape'&&document.body.classList.contains('clean'))setClean(false);});}
+function start(){if(!earth)return;addToggle();buildStatus();profile.build();setupClean();if(displayId)setupDisplay();applyGe();gotMap();
  setInterval(arrange,1500);}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);else start();
