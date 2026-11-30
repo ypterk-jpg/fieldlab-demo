@@ -101,7 +101,7 @@ function setupDisplay(){document.body.classList.add('display');const st=stage();
 
 
 /* ---------- โหมดดูแผนที่เต็ม ---------- */
-function setClean(v){document.body.classList.toggle('clean',v);try{if(v&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else if(!v&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});}catch{}withMap(m=>setTimeout(()=>m.resize(),60));setTimeout(()=>withMap(m=>m.resize()),600);}
+function setClean(v){document.body.classList.toggle('clean',v);if(/Electron/i.test(navigator.userAgent))console.info(v?'__fl_fs_on__':'__fl_fs_off__');else try{if(v&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else if(!v&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});}catch{}withMap(m=>setTimeout(()=>m.resize(),60));setTimeout(()=>withMap(m=>m.resize()),600);}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('clean'))setClean(false);});
 function setupClean(){if(document.querySelector('#geCleanExit'))return;const x=el('button',{id:'geCleanExit',type:'button',textContent:'แสดงเมนู (H)',title:'กลับมาแสดงแผงและปุ่ม'});x.onclick=()=>setClean(false);document.body.append(x);
  document.querySelector('#geCleanBtn')?.addEventListener('click',()=>setClean(true));

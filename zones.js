@@ -79,7 +79,7 @@ function setup(map){
   else if(!box.classList.contains('float')||!box.isConnected){const host=map.getContainer().parentElement||document.body;box.classList.add('float');box.hidden=true;host.append(box,btn);}}
 
  const fsb=document.createElement('button');fsb.id='fsBtn';fsb.type='button';const fsT=()=>{fsb.textContent=document.fullscreenElement?'⤢ ออกจากเต็มหน้าจอ':'⤢ เต็มหน้าจอ';};fsT();fsb.title='ขยายโปรแกรมเต็มหน้าจอ เครื่องมือยังใช้ได้ครบ (กด Esc เพื่อออก)';
- fsb.onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}catch{}};document.addEventListener('fullscreenchange',()=>{fsT();setTimeout(()=>map.resize(),200);});
+ const desk=/Electron/i.test(navigator.userAgent);fsb.onclick=()=>{if(desk){console.info('__fl_fs_toggle__');return;}try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}catch{}};if(desk){fsb.textContent='⤢ เต็มหน้าจอ (F11)';addEventListener('resize',()=>setTimeout(()=>map.resize(),200));}document.addEventListener('fullscreenchange',()=>{fsT();setTimeout(()=>map.resize(),200);});
  function placeFs(){const c=document.querySelector('#geCleanBtn');if(c){if(fsb.previousElementSibling!==c&&fsb.nextElementSibling!==c){fsb.className=c.className;fsb.classList.remove('float');c.before(fsb);}}else if(!fsb.isConnected){fsb.classList.add('float');(map.getContainer().parentElement||document.body).append(fsb);}}
  placeFs();setInterval(placeFs,1500);
  place();setInterval(place,1500);
