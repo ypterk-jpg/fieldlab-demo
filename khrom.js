@@ -37,11 +37,12 @@ export function romanize(name){
   bits.push(rest);return bits.map(b=>cap(word(b))).filter(Boolean).join(' ');
  }).join('').replace(/\s+/g,' ').trim();
 }
+const PROVS=["Amnat Charoen", "Ang Thong", "Bangkok", "Banteay Meanchey", "Battambang", "Bueng Kan", "Buri Ram", "Chachoengsao", "Chai Nat", "Chaiyaphum", "Chanthaburi", "Chiang Mai", "Chiang Rai", "Chon Buri", "Chumphon", "Kalasin", "Kamphaeng Phet", "Kampong Cham", "Kampong Chhnang", "Kampong Speu", "Kampong Thom", "Kampot", "Kanchanaburi", "Kandal", "Kep", "Khon Kaen", "Koh Kong", "Krabi", "Kratie", "Lampang", "Lamphun", "Loei", "Lopburi", "Mae Hong Son", "Maha Sarakham", "Mondulkiri", "Mukdahan", "Nakhon Nayok", "Nakhon Pathom", "Nakhon Phanom", "Nakhon Ratchasima", "Nakhon Sawan", "Nakhon Si Thammarat", "Nan", "Narathiwat", "Nong Bua Lam Phu", "Nong Khai", "Nonthaburi", "Oddar Meanchey", "Pailin", "Pathum Thani", "Pattani", "Phangnga", "Phatthalung", "Phayao", "Phetchabun", "Phetchaburi", "Phichit", "Phitsanulok", "Phnom Penh", "Phra Nakhon Si Ayutthaya", "Phrae", "Phuket", "Prachin Buri", "Prachuap Khiri Khan", "Preah Sihanouk", "Preah Vihear", "Prey Veng", "Pursat", "Ranong", "Ratanakiri", "Ratchaburi", "Rayong", "Roi Et", "Sa Kaeo", "Sakon Nakhon", "Samut Prakan", "Samut Sakhon", "Samut Songkhram", "Saraburi", "Satun", "Si Sa Ket", "Siem Reap", "Sing Buri", "Songkhla", "Stung Treng", "Sukhothai", "Suphan Buri", "Surat Thani", "Surin", "Svay Rieng", "Tak", "Takeo", "Tbong Khmum", "Trang", "Trat", "Ubon Ratchathani", "Udon Thani", "Uthai Thani", "Uttaradit", "Yala", "Yasothon", "กระบี่", "กระแจะ", "กรุงเทพมหานคร", "กันดาล", "กาญจนบุรี", "กาฬสินธุ์", "กำปงจาม", "กำปงฉนัง", "กำปงธม", "กำปงสปือ", "กำปอต", "กำแพงเพชร", "ขอนแก่น", "จันทบุรี", "ฉะเชิงเทรา", "ชลบุรี", "ชัยนาท", "ชัยภูมิ", "ชุมพร", "ตรัง", "ตราด", "ตาก", "ตาแก้ว", "ตโบงฆมุม", "นครนายก", "นครปฐม", "นครพนม", "นครราชสีมา", "นครศรีธรรมราช", "นครสวรรค์", "นนทบุรี", "นราธิวาส", "น่าน", "บันทายมีชัย", "บึงกาฬ", "บุรีรัมย์", "ปทุมธานี", "ประจวบคีรีขันธ์", "ปราจีนบุรี", "ปัตตานี", "พนมเปญ", "พระตะบอง", "พระนครศรีอยุธยา", "พระวิหาร", "พระสีหนุ", "พะเยา", "พังงา", "พัทลุง", "พิจิตร", "พิษณุโลก", "ภูเก็ต", "มณฑลคีรี", "มหาสารคาม", "มุกดาหาร", "ยะลา", "ยโสธร", "ระนอง", "ระยอง", "รัตนคีรี", "ราชบุรี", "ร้อยเอ็ด", "ลพบุรี", "ลำปาง", "ลำพูน", "ศรีสะเกษ", "สกลนคร", "สงขลา", "สตึงแตรง", "สตูล", "สมุทรปราการ", "สมุทรสงคราม", "สมุทรสาคร", "สระบุรี", "สระแก้ว", "สวายเรียง", "สิงห์บุรี", "สุพรรณบุรี", "สุราษฎร์ธานี", "สุรินทร์", "สุโขทัย", "หนองคาย", "หนองบัวลำภู", "อำนาจเจริญ", "อุดรธานี", "อุดรมีชัย", "อุตรดิตถ์", "อุทัยธานี", "อุบลราชธานี", "อ่างทอง", "เกาะกง", "เชียงราย", "เชียงใหม่", "เพชรบุรี", "เพชรบูรณ์", "เลย", "เสียมราฐ", "แกบ", "แพร่", "แม่ฮ่องสอน", "โพธิสัตว์", "ไพรแวง", "ไพลิน"];const NOTPROV=['!',['any',['==',['get','class'],'state'],['in',['to-string',['get','name:en']],['literal',PROVS]],['in',['to-string',['get','name:th']],['literal',PROVS]]]];
 const MAIN=['ov-labels','ov-road-names','ov-water-names','ov-airport-names','ov-ports'];
 const shown=lang=>['to-string',['coalesce',...(lang==='en'?[]:[['get','name:th']]),['get','name:en'],['get','name_en'],['get','name:latin'],['get','name']]];const khOnly=lang=>['all',['>=',shown(lang),'\u1780'],['<',shown(lang),'\u1800']];
 const KS=[JSON.stringify(['!',khOnly('th')]),JSON.stringify(['!',khOnly('en')])];
 function setup(map){
- const orig={};let timer=0,lastKey='';
+ let orig={};let timer=0,lastKey='';map.on('style.load',()=>{orig={};});
  const lang=()=>document.querySelector('#labelLang')?.value||'th';
  function update(){
   timer=0;if(!map.getSource('omt')||!map.isStyleLoaded())return;
@@ -50,9 +51,10 @@ function setup(map){
   const style=MAIN.some(id=>map.getLayer(id)&&!map.getLayer('kr-'+id))?map.getStyle().layers:null;
   const feats=[],seen=new Set();
   for(const id of MAIN){const L=map.getLayer(id);if(!L)continue;
-   const f=map.getFilter(id);if(!(Array.isArray(f)&&f[0]==='all'&&f.length===3&&KS.includes(JSON.stringify(f[2]))))orig[id]=f||null;
-   const base=orig[id]||true;
-   map.setFilter(id,on?['all',base,['!',kh]]:orig[id]);
+   if(!(id in orig))orig[id]=map.getFilter(id)||null;
+   const pvOn=id==='ov-labels'&&map.getLayer('prov-names')&&map.getLayoutProperty('prov-names','visibility')!=='none';
+   const base=pvOn?['all',orig[id]||true,NOTPROV]:(orig[id]||true);
+   map.setFilter(id,on?['all',base,['!',kh]]:(pvOn?base:orig[id]));
    if(style){const i=style.findIndex(l=>l.id===id),s=style[i],lay={...s.layout,'text-field':['get','_rom']};
     map.addLayer({id:'kr-'+id,type:'symbol',source:'khrom',...(s.minzoom?{minzoom:s.minzoom}:{}),filter:['==',['get','_l'],id],layout:lay,paint:{...s.paint}},style[i+1]?.id&&map.getLayer(style[i+1].id)?style[i+1].id:undefined);}
    const vis=on&&map.getLayoutProperty(id,'visibility')!=='none';
