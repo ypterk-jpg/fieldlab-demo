@@ -38,7 +38,7 @@ export function romanize(name){
  }).join('').replace(/\s+/g,' ').trim();
 }
 const MAIN=['ov-labels','ov-road-names','ov-water-names','ov-airport-names','ov-ports'];
-const khOnly=lang=>['all',...(lang==='en'?[]:['name:th']).concat(['name:en','name_en','name:latin']).map(k=>['!',['has',k]]),['>=',['to-string',['get','name']],'ក'],['<',['to-string',['get','name']],'᠀']];
+const shown=lang=>['to-string',['coalesce',...(lang==='en'?[]:[['get','name:th']]),['get','name:en'],['get','name_en'],['get','name:latin'],['get','name']]];const khOnly=lang=>['all',['>=',shown(lang),'\u1780'],['<',shown(lang),'\u1800']];
 const KS=[JSON.stringify(['!',khOnly('th')]),JSON.stringify(['!',khOnly('en')])];
 function setup(map){
  const orig={};let timer=0,lastKey='';
