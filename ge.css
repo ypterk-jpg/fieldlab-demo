@@ -1,0 +1,70 @@
+
+#geToggle{white-space:nowrap}
+#geStatus,#geNav,#geLayers,#geLayersBtn,#geProfile,#geDisplayBar{display:none}
+
+body.earth.ge #geStatus,body.earth.display #geStatus{display:flex;position:absolute;z-index:880;left:0;right:0;bottom:0;height:26px;align-items:center;gap:14px;padding:0 12px;background:#0b141be8;border-top:1px solid #2b3740;color:#cfe0ea;font:12px/1 ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden}
+#geStatus b{color:#8fd3b6;font-weight:600}
+#geStatus .sp{flex:1}
+#geStatus button{font:12px/1 inherit;padding:3px 8px;min-height:0;background:#1d3140;border:1px solid #3d5561;color:#e6f1f6;border-radius:5px;cursor:pointer}
+#geStatus button.on{background:#2b6b53;border-color:#4fa888}
+#geScale{display:inline-flex;align-items:center;gap:6px}
+#geScale i{display:inline-block;height:6px;border:1px solid #cfe0ea;border-top:0}
+body.earth.ge #coords{display:none}
+body.earth.ge .maplibregl-ctrl-bottom-left{bottom:26px}
+body.earth.ge .maplibregl-ctrl-bottom-right{display:none}
+
+body.earth.ge #geNav,body.earth.display #geNav{display:flex;flex-direction:column;align-items:center;gap:6px;position:absolute;z-index:870;right:14px;bottom:44px}
+#geNav button{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;background:#162630ee;border:1px solid #3d5561;color:#e6f1f6;font-size:17px;line-height:1;cursor:pointer;box-shadow:0 3px 10px #0006}
+#geNav button:hover{background:#22404f}
+#geCompass{width:58px!important;height:58px!important;position:relative}
+#geCompass svg{width:46px;height:46px;transition:transform .12s linear}
+#geNav .pair{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;border:1px solid #3d5561;box-shadow:0 3px 10px #0006}
+#geNav .pair button{border-radius:0;border:0;box-shadow:none;width:38px;height:34px}
+#geNav .pair button+button{border-top:1px solid #3d5561}
+#geNav small{font:10px/1 system-ui;color:#9fb6c2;background:#0b141bcc;padding:2px 5px;border-radius:4px}
+
+body.earth.ge #geLayersBtn{display:inline-flex}
+body.earth.ge #geLayers:not([hidden]){display:block;position:absolute;z-index:905;top:64px;right:12px;width:292px;max-height:calc(100% - 150px);overflow:auto;background:#15232cf5;border:1px solid #39494d;border-radius:11px;padding:10px 12px 12px;box-shadow:0 14px 36px #0006;color:#e6f1f6;font-size:12.5px}
+#geLayers h3{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+#geLayers h3 button{min-height:0;padding:2px 8px;font-size:12px}
+#geLayers h4{margin:10px 0 4px;font-size:11px;letter-spacing:.04em;color:#6ca897;border-top:1px solid #2b3d45;padding-top:8px;font-weight:600}
+#geLayers h4:first-of-type{border-top:0;padding-top:0}
+#geLayers .grp{display:flex;flex-direction:column;gap:5px}
+#geLayers label{display:flex!important;flex-direction:row!important;align-items:center;gap:7px;margin:0!important;font-size:12.5px!important;white-space:normal!important;cursor:pointer}
+#geLayers label input[type=checkbox]{width:15px!important;height:15px;margin:0!important;min-height:0!important;flex:none}
+#geLayers label input[type=range]{flex:1;min-width:70px;margin:0!important}
+#geLayers label select{width:auto;font-size:12px;padding:2px 4px;margin-left:auto}
+#geLayers #geBase{width:100%;font-size:12.5px;padding:5px}
+#geLayers .hint{font-size:10.5px;color:#8fa6b0;line-height:1.35}
+body.earth.ge .layer-box .overlay-toggles:empty,body.earth.ge .layer-box .overlay-opts:empty{display:none}
+body.earth.ge .layer-box>#layerGalleryBtn,body.earth.ge .layer-box>#naiToggle{display:none}
+body.earth.ge .layer-box{padding:0;flex-direction:row}
+
+body.earth.ge .view-controls{flex-wrap:nowrap;align-items:center;gap:4px;border-radius:10px}
+body.earth.ge .view-controls>#northBtn,body.earth.ge .view-controls>.rotate-box{display:none!important}
+
+body.earth #geProfile:not([hidden]){display:block;position:absolute;z-index:890;left:50%;transform:translateX(-50%);bottom:34px;width:min(860px,calc(100% - 420px));min-width:340px;background:#101b23f5;border:1px solid #39494d;border-radius:10px;padding:8px 10px;color:#e6f1f6;font-size:12px;box-shadow:0 10px 30px #0008}
+#geProfile header{all:unset;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+#geProfile header button{min-height:0;padding:3px 9px;font-size:12px}
+#geProfile canvas{display:block;width:100%;height:170px;cursor:crosshair}
+#geProfile .msg{color:#ffd27a}
+body.earth.ge:has(#geProfile:not([hidden])) .tools{visibility:hidden}
+
+body.display header,body.display .product-nav,body.display .sidebar,body.display .map-top,body.display .tools,body.display .sidebar-toggle,body.display #simulationPanel,body.display .rightbar,body.display .map-instrument,body.display .fold-btn,body.display .map-popup,body.display #toast,body.display #geToggle,body.display #geProfBtn,body.display .maplibregl-ctrl-bottom-right,body.display #coords,body.display .earth-info,body.display .map-context{display:none!important}
+body.display .workspace,body.display #mapWorkspace{position:fixed!important;inset:0!important;height:100vh!important;width:100vw!important;padding:0!important;margin:0!important}
+body.display .map-stage{position:absolute!important;inset:0!important}
+body.display #geDisplayBar{display:flex;position:absolute;z-index:880;top:10px;left:12px;align-items:center;gap:12px;padding:7px 14px;background:#0b141bd9;border:1px solid #2b3740;border-radius:9px;color:#e6f1f6;font:600 15px/1.2 system-ui,"Noto Sans Thai",sans-serif;pointer-events:none}
+#geDisplayBar .clock{font:600 15px ui-monospace,Consolas,monospace;color:#8fd3b6}
+#geDisplayBar .dot{width:9px;height:9px;border-radius:50%;background:#3ad17f;box-shadow:0 0 8px #3ad17f}
+#geDisplayBar .dot.off{background:#e25b5b;box-shadow:0 0 8px #e25b5b}
+#geDisplayBar small{font-weight:400;color:#9fb6c2;font-size:12px}
+body.display .maplibregl-ctrl-bottom-left{bottom:26px}
+
+body.earth.ge .header-right .tab-btn,body.earth.ge .header-right .help-link{white-space:nowrap;padding:6px 9px;font-size:12px}
+body.earth.ge .header-right{gap:5px;flex-wrap:nowrap}
+body.earth.ge #geoCredit{left:330px!important;bottom:104px!important;max-width:min(430px,40vw)!important}
+body.earth.ge.places-hidden #geoCredit,body.display #geoCredit{left:10px!important;bottom:66px!important}
+body.earth.ge #geoLegend{top:64px!important;right:66px!important}
+body.earth.ge:has(#geLayers:not([hidden])) #geoLegend{right:316px!important}
+body.earth.ge:has(#geLayers:not([hidden])) #geNav{right:316px}
+body.display #geoLegend{top:10px!important;right:12px!important}
