@@ -8,10 +8,10 @@ const withMap=f=>{if(map)f(map);else onMap.push(f);};
 const stage=()=>$('.map-stage');
 
 /* ---------- ความสูง ณ จุด: อ่านจากแผ่นข้อมูลในเครื่อง (/geo/dem ระดับ 12) ---------- */
-const B=[101.80,10.30,104.50,13.35],DZ=12,tiles=new Map();
+const B=[101.80,10.30,106.00,14.60],DZ=12,tiles=new Map();
 function tileOf(lon,lat){const n=2**DZ,x=(lon+180)/360*n,r=lat*Math.PI/180,y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n;return [Math.floor(x),Math.floor(y),x%1,y%1];}
 function loadTile(x,y){const k=x+'/'+y;if(tiles.has(k))return tiles.get(k);
- const p=new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);res(g.getImageData(0,0,256,256).data);};im.onerror=()=>res(null);im.src='geo/dem/'+DZ+'/'+k+'.png';});
+ const p=new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);res(g.getImageData(0,0,256,256).data);};im.onerror=()=>import('./zones.js').then(m=>m.demPixels(DZ,x,y)).then(res,()=>res(null));im.src='geo/dem/'+DZ+'/'+k+'.png';});
  tiles.set(k,p);if(tiles.size>260)tiles.delete(tiles.keys().next().value);return p;}
 export async function elevationAt(lon,lat){if(lon<B[0]||lon>B[2]||lat<B[1]||lat>B[3])return null;const [x,y,fx,fy]=tileOf(lon,lat),d=await loadTile(x,y);if(!d)return null;
  const px=Math.min(255,Math.floor(fx*256)),py=Math.min(255,Math.floor(fy*256)),i=(py*256+px)*4;return d[i]*256+d[i+1]+d[i+2]/256-32768;}
@@ -101,7 +101,8 @@ function setupDisplay(){document.body.classList.add('display');const st=stage();
 
 
 /* ---------- โหมดดูแผนที่เต็ม ---------- */
-function setClean(v){document.body.classList.toggle('clean',v);withMap(m=>setTimeout(()=>m.resize(),60));}
+function setClean(v){document.body.classList.toggle('clean',v);try{if(v&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else if(!v&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});}catch{}withMap(m=>setTimeout(()=>m.resize(),60));setTimeout(()=>withMap(m=>m.resize()),600);}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('clean'))setClean(false);});
 function setupClean(){if(document.querySelector('#geCleanExit'))return;const x=el('button',{id:'geCleanExit',type:'button',textContent:'แสดงเมนู (H)',title:'กลับมาแสดงแผงและปุ่ม'});x.onclick=()=>setClean(false);document.body.append(x);
  document.querySelector('#geCleanBtn')?.addEventListener('click',()=>setClean(true));
  addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;if(e.key==='h'||e.key==='H'||e.key==='้')setClean(!document.body.classList.contains('clean'));else if(e.key==='Escape'&&document.body.classList.contains('clean'))setClean(false);});}

@@ -1,5 +1,6 @@
+import {demTiles,zonesOn} from './zones.js';
 export const GEO_BOUNDS=[101.80,10.80,103.90,13.35];
-export const DEM_BOUNDS=[101.80,10.30,104.50,13.35];
+export const DEM_BOUNDS=[101.80,10.30,106.00,14.60];
 const url=p=>new URL('.',document.baseURI).href+p.slice(1);
 const CREDIT='<b>ความสูง:</b> GEM-15 แบบผิวดินเปล่า (DTM) 15 ม. จากภาพดาวเทียมสเตอริโอปี 2022–2024 — This dataset was produced by Google; CC BY 4.0; Batchu, V. V. et al. (2026) GEM-15: Near-Global Surface and Terrain Elevation Models (15m) (ข้อมูลรุ่นทดลอง ความสูงสัมบูรณ์อาจคลาดเคลื่อนได้หลายเมตร). จุดที่ GEM-15 ไม่มีข้อมูล (แหล่งน้ำ/ช่องว่าง) เติมด้วย Copernicus DEM GLO-30 (2011–2015) — produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved (ปรับแต่งสี/แบ่งช่วง). '
  +'<b>ภาพดาวเทียม:</b> Sentinel-2 cloudless © EOX IT Services GmbH (contains modified Copernicus Sentinel data). '
@@ -58,7 +59,7 @@ export function applyGeo(map,on){
  const want=on.elev===true,opacity=Math.min(1,Math.max(0,on.elevOp??.7));
  const mode=on.geoBd==='bold'||on.geoBd==='soft'?on.geoBd:'off',sat=on.sat===true;
  if(!map.getSource('geo-color'))map.addSource('geo-color',{type:'raster',tiles:[url('/geo/color/{z}/{x}/{y}.png')],tileSize:256,minzoom:6,maxzoom:13,bounds:GEO_BOUNDS,attribution:'ความสูง: GEM-15 — This dataset was produced by Google (CC BY 4.0) + Copernicus DEM GLO-30 © DLR/Airbus (ปรับแต่งสี)'});
- if(!map.getSource('geo-dem'))map.addSource('geo-dem',{type:'raster-dem',tiles:[url('/geo/dem/{z}/{x}/{y}.png')],tileSize:256,minzoom:6,maxzoom:12,encoding:'terrarium',bounds:DEM_BOUNDS});
+ if(!map.getSource('geo-dem'))map.addSource('geo-dem',{type:'raster-dem',tiles:demTiles(),tileSize:256,minzoom:6,maxzoom:12,encoding:'terrarium',bounds:DEM_BOUNDS});
  if(!map.getSource('geo-sat'))map.addSource('geo-sat',{type:'raster',tiles:[url('/geo/sat/{z}/{x}/{y}.webp')],tileSize:256,minzoom:6,maxzoom:12,bounds:GEO_BOUNDS,attribution:'ภาพ: Sentinel-2 cloudless © EOX'});
  if(!map.getSource('geo-bd'))map.addSource('geo-bd',{type:'geojson',data:url('/geo/borders.geojson'),attribution:'เขตแดน: geoBoundaries CC BY 4.0 / Natural Earth (ข้อมูลประมาณ)'});
  const layers=map.getStyle().layers;
@@ -84,6 +85,6 @@ export function applyGeo(map,on){
  }
  if(on.terrain===true)map.setTerrain({source:'geo-dem',exaggeration:Math.min(8,Math.max(1,on.exag??1.5))});
  else if(map.getTerrain&&map.getTerrain())map.setTerrain(null);
- creditBox(map,want||sat||show||on.terrain===true);
- legendBox(map,want);
+ creditBox(map,zonesOn()||want||sat||show||on.terrain===true);
+ legendBox(map,want||zonesOn());
 }
