@@ -27,7 +27,7 @@ export const mapNames=Object.fromEntries(Object.entries(baseLayers).map(([k,v])=
 const omt={type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'};
 const glyphs=new URL('.',document.baseURI).href+'fonts/{range}.pbf?f={fontstack}';
 const nameExpr=['coalesce',['get','name:en'],['get','name_en'],['get','name']];
-export const nameFor=lang=>lang==='en'?['coalesce',['get','name:en'],['get','name_en'],['get','name']]:['coalesce',['get','name:th'],['get','name'],['get','name:en']];
+export const nameFor=lang=>lang==='local'?['coalesce',['get','name'],['get','name:en']]:lang==='en'?['coalesce',['get','name:en'],['get','name_en'],['get','name:latin'],['get','name']]:['coalesce',['get','name:th'],['get','name:en'],['get','name_en'],['get','name:latin'],['get','name']];
 const overlayLayers=[
  {id:'ov-roads-casing',type:'line',source:'omt','source-layer':'transportation',metadata:{group:'roads'},filter:['in',['get','class'],['literal',['motorway','trunk','primary','secondary','tertiary']]],paint:{'line-color':'#1b1b1b','line-opacity':.55,'line-width':['interpolate',['linear'],['zoom'],8,1.5,14,5,18,14]}},
  {id:'ov-roads',type:'line',source:'omt','source-layer':'transportation',metadata:{group:'roads'},filter:['in',['get','class'],['literal',['motorway','trunk','primary','secondary','tertiary','minor','service']]],paint:{'line-color':['match',['get','class'],['motorway','trunk'],'#ffcf5a','primary','#ffe39a','#ffffff'],'line-opacity':.85,'line-width':['interpolate',['linear'],['zoom'],8,.6,14,2.5,18,9]}},
